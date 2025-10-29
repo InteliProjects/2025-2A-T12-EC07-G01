@@ -1,0 +1,180 @@
+.machine-card {
+    background: white;
+    border-radius: 15px;
+    border: 1px solid #c5c5c5;
+    box-shadow: 0 2px 10px 0px rgba(0, 0, 0, 0.1);
+    padding: 24px;
+    max-width: 600px;
+    margin: 10px;
+}
+
+.machine-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.machine-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: #1f2937;
+    margin: 0;
+}
+
+.expand-button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 6px;
+    color: #6b7280;
+    transition: all 0.2s ease;
+}
+
+.expand-button:hover {
+    background-color: #f3f4f6;
+    color: #374151;
+}
+
+.card-content {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.chart-section {
+    flex: 1;
+    min-width: 0;
+}
+
+.chart-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: #374151;
+    margin: 0 0 16px 0;
+}
+
+.chart-container {
+    height: 200px;
+    width: 100%;
+}
+
+.info-section {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 140px;
+}
+
+.info-item {
+    background-color: #ffff;
+    border: 1px solid #c5c5c5;
+    border-radius: 8px;
+    padding: 18px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    transition: all 0.2s ease;
+}
+
+.info-item:hover {
+    border-color: #d1d5db;
+    background-color: #f3f4f6;
+}
+
+.info-label {
+    font-size: 11px;
+    color: #6b7280;
+    font-weight: 500;
+}
+
+.info-value {
+    font-size: 14px;
+    color: #1f2937;
+    font-weight: 600;
+}
+
+.recommendation-section {
+    border-top: 1px solid #e5e7eb;
+    padding-top: 20px;
+}
+
+.recommendation-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: #1a1a1a;
+    margin: 0 0 8px 0;
+    font-style: italic;
+}
+
+.recommendation-text {
+    font-size: 14px;
+    color: #464646;
+    line-height: 1.5;
+    margin: 0;
+}
+
+@media screen and (max-width: 768px) {
+    .machine-card {
+        max-width: 450px;
+        margin: 10px auto;
+    }
+
+    .card-content {
+        flex-direction: column;
+    }
+
+    .chart-section {
+        width: 100%;
+    }
+
+    .info-section {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .info-item {
+        flex: 0 1 calc(50% - 6px);
+        min-width: unset;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .main-card-content::-webkit-scrollbar {
+        display: none;
+    }
+
+    .main-card-content {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+        padding-right: 0;
+    }
+
+    .machine-card {
+        max-width: 380px;
+        padding: 20px;
+        margin: 8px auto;
+    }
+
+    .card-content {
+        gap: 20px;
+    }
+
+    .chart-container {
+        height: 160px;
+    }
+
+    .info-section {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .info-item {
+        padding: 16px;
+        flex: 1;
+        width: 100%;
+    }
+}

@@ -1,0 +1,22 @@
+{
+  "company": "CUMMINS",
+  "consecutive_breach_minutes": 3,
+  "resample_interval": "1T",
+  "outlier_clip_quantiles": [
+    0.01,
+    0.99
+  ],
+  "drop_extreme_threshold": 100000000.0,
+  "invalid_sentinels": [
+    2147483643,
+    2147483645,
+    2147483646,
+    2147483647,
+    -2147483648
+  ],
+  "isolation_forest": {
+    "n_estimators": 200,
+    "contamination": 0.03,
+    "random_state": 42
+  }
+}

@@ -1,0 +1,30 @@
+/* tamanho já está inline, mas deixo aqui caso prefira */
+.maplibre-root {
+  width: 100%;
+  height: 100%;
+}
+
+/* marker circular simples */
+.pump-marker {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  border: 2px solid #fff;
+  box-shadow: 0 1px 6px rgba(0,0,0,.25);
+  cursor: pointer;
+}
+
+/* cores por status */
+.pump-marker.ok   { background: #17c964; }
+.pump-marker.warn { background: #f5a524; }
+.pump-marker.alert{ background: #f31260; }
+
+
+.pump-popup { font: 14px/1.3 system-ui, -apple-system, Segoe UI, Roboto, Arial; }
+.pump-popup .popup-btn {
+  margin-top: 8px;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}

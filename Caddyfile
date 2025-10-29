@@ -1,0 +1,54 @@
+{
+	log {
+		format console
+		level WARN
+	}
+	# tempo maior para operações longas
+	# (opcional em versões mais novas)
+	# http_server_read_timeout  10m
+	# http_server_write_timeout 10m
+}
+
+api.localhost {
+	handle {
+		reverse_proxy {
+			to backend:80
+
+			# health check
+			health_interval 10s
+			health_timeout 5s
+			health_uri /health
+			health_headers {
+				"User-Agent": "Caddy"
+			}
+			lb_policy round_robin
+
+			# transporte com timeouts mais generosos
+			transport http {
+				read_timeout  10m
+				write_timeout 10m
+				response_header_timeout 10m
+			}
+			flush_interval -1
+		}
+	}
+}
+
+model.localhost {
+	# permitir uploads grandes
+	request_body {
+		max_size 2GB
+	}
+
+	handle {
+		reverse_proxy {
+			to model-api:8005
+			transport http {
+				read_timeout  15m
+				write_timeout 15m
+				response_header_timeout 15m
+			}
+			flush_interval -1
+		}
+	}
+}

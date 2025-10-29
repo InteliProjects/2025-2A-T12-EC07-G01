@@ -1,0 +1,1556 @@
+basePath: /
+definitions:
+  models.Alert:
+    properties:
+      alert_data:
+        type: string
+      alert_type:
+        $ref: '#/definitions/models.AlertType'
+      created_at:
+        type: string
+      id:
+        type: integer
+      is_read:
+        type: boolean
+      message:
+        type: string
+      prediction_id:
+        type: integer
+      pump_id:
+        type: integer
+      severity:
+        $ref: '#/definitions/models.Severity'
+      title:
+        type: string
+    type: object
+  models.AlertType:
+    enum:
+    - failure
+    - anomaly
+    - threshold_exceeded
+    - sensor_offline
+    type: string
+    x-enum-varnames:
+    - Failure
+    - Anomaly
+    - ThresholdExceeded
+    - SensorOffline
+  models.MaintenanceSchedule:
+    properties:
+      created_at:
+        type: string
+      created_by:
+        type: integer
+      id:
+        type: integer
+      maintenance_type:
+        $ref: '#/definitions/models.MaintenanceType'
+      priority:
+        $ref: '#/definitions/models.Priority'
+      pump_id:
+        type: integer
+      scheduled_date:
+        type: string
+      status:
+        $ref: '#/definitions/models.ScheduleStatus'
+    type: object
+  models.MaintenanceType:
+    enum:
+    - preventive
+    - corrective
+    - emergency
+    - inspection
+    type: string
+    x-enum-varnames:
+    - Preventive
+    - Corrective
+    - Emergency
+    - Inspection
+  models.ModelType:
+    enum:
+    - anomaly_detection
+    - failure_prediction
+    - maintenance_scheduling
+    type: string
+    x-enum-varnames:
+    - AnomalyDetection
+    - FailurePrediction
+    - MaintenanceScheduling
+  models.Prediction:
+    properties:
+      confidence_score:
+        type: number
+      created_at:
+        type: string
+      id:
+        type: integer
+      input_data_hash:
+        type: string
+      model_id:
+        type: integer
+      prediction_details:
+        type: string
+      prediction_type:
+        $ref: '#/definitions/models.PredictionType'
+      processing_time_ms:
+        type: integer
+      pump_id:
+        type: integer
+      risk_level:
+        $ref: '#/definitions/models.RiskLevel'
+    type: object
+  models.PredictionModel:
+    properties:
+      bucket_path:
+        type: string
+      created_at:
+        type: string
+      id:
+        type: integer
+      inference_time_ms:
+        type: integer
+      is_active:
+        type: boolean
+      model_name:
+        type: string
+      model_size_mb:
+        type: number
+      model_type:
+        $ref: '#/definitions/models.ModelType'
+      performance_metrics:
+        type: string
+      target_pump_models:
+        type: string
+      training_data_period:
+        type: string
+      training_date:
+        type: string
+      version:
+        type: string
+    type: object
+  models.PredictionType:
+    enum:
+    - failure_risk
+    - maintenance_due
+    - anomaly_detected
+    - performance_degradation
+    type: string
+    x-enum-varnames:
+    - FailureRisk
+    - MaintenanceDue
+    - AnomalyDetected
+    - PerformanceDegradation
+  models.Priority:
+    enum:
+    - low
+    - medium
+    - high
+    - urgent
+    type: string
+    x-enum-varnames:
+    - LowPriority
+    - MediumPriority
+    - HighPriority
+    - UrgentPriority
+  models.Pump:
+    properties:
+      created_at:
+        type: string
+      id:
+        type: integer
+      installation_date:
+        type: string
+      Coordinates:
+        type: point
+      model:
+        type: string
+      name:
+        type: string
+      pump_code:
+        type: string
+      serial_number:
+        type: string
+      specifications:
+        type: string
+      status:
+        $ref: '#/definitions/models.PumpStatus'
+      updated_at:
+        type: string
+    type: object
+  models.PumpStatus:
+    enum:
+    - active
+    - maintenance
+    - inactive
+    - fault
+    type: string
+    x-enum-varnames:
+    - Active
+    - Maintenance
+    - Inactive
+    - Fault
+  models.RiskLevel:
+    enum:
+    - low
+    - medium
+    - high
+    - critical
+    type: string
+    x-enum-varnames:
+    - LowRisk
+    - MediumRisk
+    - HighRisk
+    - CriticalRisk
+  models.ScheduleStatus:
+    enum:
+    - scheduled
+    - in_progress
+    - completed
+    - cancelled
+    type: string
+    x-enum-varnames:
+    - Scheduled
+    - InProgress
+    - Completed
+    - Cancelled
+  models.Sensor:
+    properties:
+      created_at:
+        type: string
+      id:
+        type: integer
+      pump_id:
+        type: integer
+      sensor_code:
+        type: string
+      sensor_type:
+        $ref: '#/definitions/models.SensorType'
+      unit:
+        type: string
+    type: object
+  models.SensorType:
+    enum:
+    - pressure
+    - temperature
+    - vibration
+    - flow
+    - current
+    - rpm
+    type: string
+    x-enum-varnames:
+    - Pressure
+    - Temperature
+    - Vibration
+    - Flow
+    - Current
+    - RPM
+  models.Severity:
+    enum:
+    - info
+    - warning
+    - error
+    - critical
+    type: string
+    x-enum-varnames:
+    - Info
+    - Warning
+    - Error
+    - Critical
+  models.User:
+    properties:
+      clerk_id:
+        type: string
+      created_at:
+        type: string
+      email:
+        type: string
+      first_name:
+        type: string
+      id:
+        type: integer
+      last_login:
+        type: string
+      last_name:
+        type: string
+      role:
+        $ref: '#/definitions/models.UserRole'
+      updated_at:
+        type: string
+    type: object
+  models.UserRole:
+    enum:
+    - admin
+    - operator
+    - viewer
+    type: string
+    x-enum-varnames:
+    - AdminRole
+    - Operator
+    - ViewerRole
+host: localhost:8080
+info:
+  contact:
+    email: support@swagger.io
+    name: API Support
+    url: http://www.swagger.io/support
+  description: API for managing industrial pumps, sensors, maintenance schedules,
+    predictions and alerts
+  license:
+    name: Apache 2.0
+    url: http://www.apache.org/licenses/LICENSE-2.0.html
+  termsOfService: http://swagger.io/terms/
+  title: Pump Management API
+  version: "1.0"
+paths:
+  /alerts:
+    get:
+      consumes:
+      - application/json
+      description: Get a list of all alerts
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/models.Alert'
+            type: array
+        "500":
+          description: Internal server error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Get all alerts
+      tags:
+      - alerts
+    post:
+      consumes:
+      - application/json
+      description: Create a new alert with the provided data
+      parameters:
+      - description: Alert data
+        in: body
+        name: alert
+        required: true
+        schema:
+          $ref: '#/definitions/models.Alert'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Alert created successfully
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Invalid request body
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal server error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Create a new alert
+      tags:
+      - alerts
+  /alerts/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete an alert by ID
+      parameters:
+      - description: Alert ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Alert deleted successfully
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Invalid ID
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: Alert not found
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal server error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Delete an alert
+      tags:
+      - alerts
+    get:
+      consumes:
+      - application/json
+      description: Get details of an alert by its ID
+      parameters:
+      - description: Alert ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.Alert'
+        "400":
+          description: Invalid ID
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: Alert not found
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal server error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Get alert by ID
+      tags:
+      - alerts
+    put:
+      consumes:
+      - application/json
+      description: Update an alert by ID with the provided data
+      parameters:
+      - description: Alert ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Updated alert data
+        in: body
+        name: alert
+        required: true
+        schema:
+          $ref: '#/definitions/models.Alert'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Alert updated successfully
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Invalid ID or request body
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: Alert not found
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal server error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Update an alert
+      tags:
+      - alerts
+  /maintenance-schedules:
+    get:
+      consumes:
+      - application/json
+      description: Get a list of all maintenance schedules
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: List of maintenance schedules
+          schema:
+            items:
+              $ref: '#/definitions/models.MaintenanceSchedule'
+            type: array
+        "500":
+          description: Internal server error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Get all maintenance schedules
+      tags:
+      - maintenance_schedules
+    post:
+      consumes:
+      - application/json
+      description: Create a new maintenance schedule with the provided data
+      parameters:
+      - description: Maintenance schedule data
+        in: body
+        name: maintenance_schedule
+        required: true
+        schema:
+          $ref: '#/definitions/models.MaintenanceSchedule'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Maintenance schedule created successfully
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Invalid request body
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal server error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Create a new maintenance schedule
+      tags:
+      - maintenance_schedules
+  /maintenance-schedules/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete a maintenance schedule by ID
+      parameters:
+      - description: Maintenance Schedule ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Maintenance schedule deleted successfully
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Invalid ID
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: Maintenance schedule not found
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal server error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Delete a maintenance schedule
+      tags:
+      - maintenance_schedules
+    get:
+      consumes:
+      - application/json
+      description: Get a specific maintenance schedule by their ID
+      parameters:
+      - description: Maintenance Schedule ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Maintenance schedule found
+          schema:
+            $ref: '#/definitions/models.MaintenanceSchedule'
+        "400":
+          description: Invalid ID
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: Maintenance schedule not found
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal server error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Get a maintenance schedule by ID
+      tags:
+      - maintenance_schedules
+    put:
+      consumes:
+      - application/json
+      description: Update a maintenance schedule by ID with the provided data
+      parameters:
+      - description: Maintenance Schedule ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Updated maintenance schedule data
+        in: body
+        name: maintenance_schedule
+        required: true
+        schema:
+          $ref: '#/definitions/models.MaintenanceSchedule'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Maintenance schedule updated successfully
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Invalid ID or request body
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: Maintenance schedule not found
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal server error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Update a maintenance schedule
+      tags:
+      - maintenance_schedules
+  /prediction-models:
+    get:
+      consumes:
+      - application/json
+      description: Get a list of all prediction models
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: List of prediction models
+          schema:
+            items:
+              $ref: '#/definitions/models.PredictionModel'
+            type: array
+        "500":
+          description: Internal server error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Get all prediction models
+      tags:
+      - prediction_models
+    post:
+      consumes:
+      - application/json
+      description: Create a new prediction model with the provided data
+      parameters:
+      - description: Prediction model data
+        in: body
+        name: prediction_model
+        required: true
+        schema:
+          $ref: '#/definitions/models.PredictionModel'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Prediction model created successfully
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Invalid request body
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal server error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Create a new prediction model
+      tags:
+      - prediction_models
+  /prediction-models/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete a prediction model by ID
+      parameters:
+      - description: Prediction Model ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Prediction model deleted successfully
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Invalid ID
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: Prediction model not found
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal server error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Delete a prediction model
+      tags:
+      - prediction_models
+    get:
+      consumes:
+      - application/json
+      description: Get a specific prediction model by their ID
+      parameters:
+      - description: Prediction Model ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Prediction model found
+          schema:
+            $ref: '#/definitions/models.PredictionModel'
+        "400":
+          description: Invalid ID
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: Prediction model not found
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal server error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Get a prediction model by ID
+      tags:
+      - prediction_models
+    put:
+      consumes:
+      - application/json
+      description: Update a prediction model by ID with the provided data
+      parameters:
+      - description: Prediction Model ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Updated prediction model data
+        in: body
+        name: prediction_model
+        required: true
+        schema:
+          $ref: '#/definitions/models.PredictionModel'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Prediction model updated successfully
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Invalid ID or request body
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: Prediction model not found
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal server error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Update a prediction model
+      tags:
+      - prediction_models
+  /predictions:
+    get:
+      consumes:
+      - application/json
+      description: Get a list of all predictions
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: List of predictions
+          schema:
+            items:
+              $ref: '#/definitions/models.Prediction'
+            type: array
+        "500":
+          description: Internal server error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Get all predictions
+      tags:
+      - predictions
+    post:
+      consumes:
+      - application/json
+      description: Create a new prediction with the provided data
+      parameters:
+      - description: Prediction data
+        in: body
+        name: prediction
+        required: true
+        schema:
+          $ref: '#/definitions/models.Prediction'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Prediction created successfully
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Invalid request body
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal server error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Create a new prediction
+      tags:
+      - predictions
+  /predictions/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete a prediction by ID
+      parameters:
+      - description: Prediction ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Prediction deleted successfully
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Invalid ID
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: Prediction not found
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal server error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Delete a prediction
+      tags:
+      - predictions
+    get:
+      consumes:
+      - application/json
+      description: Get a specific prediction by their ID
+      parameters:
+      - description: Prediction ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Prediction found
+          schema:
+            $ref: '#/definitions/models.Prediction'
+        "400":
+          description: Invalid ID
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: Prediction not found
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal server error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Get a prediction by ID
+      tags:
+      - predictions
+    put:
+      consumes:
+      - application/json
+      description: Update a prediction by ID with the provided data
+      parameters:
+      - description: Prediction ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Updated prediction data
+        in: body
+        name: prediction
+        required: true
+        schema:
+          $ref: '#/definitions/models.Prediction'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Prediction updated successfully
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Invalid ID or request body
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: Prediction not found
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal server error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Update a prediction
+      tags:
+      - predictions
+  /pumps:
+    get:
+      consumes:
+      - application/json
+      description: Get a list of all pumps
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/models.Pump'
+            type: array
+        "500":
+          description: Internal server error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Get all pumps
+      tags:
+      - pumps
+    post:
+      consumes:
+      - application/json
+      description: Create a new pump with the provided data
+      parameters:
+      - description: Pump data
+        in: body
+        name: pump
+        required: true
+        schema:
+          $ref: '#/definitions/models.Pump'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Pump created successfully
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Invalid request body
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal server error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Create a new pump
+      tags:
+      - pumps
+  /pumps/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete a pump by ID
+      parameters:
+      - description: Pump ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Pump deleted successfully
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Invalid ID
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: Pump not found
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal server error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Delete a pump
+      tags:
+      - pumps
+    get:
+      consumes:
+      - application/json
+      description: Get details of a pump by its ID
+      parameters:
+      - description: Pump ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.Pump'
+        "400":
+          description: Invalid ID
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: Pump not found
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal server error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Get pump by ID
+      tags:
+      - pumps
+    put:
+      consumes:
+      - application/json
+      description: Update a pump by ID with the provided data
+      parameters:
+      - description: Pump ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Updated pump data
+        in: body
+        name: pump
+        required: true
+        schema:
+          $ref: '#/definitions/models.Pump'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Pump updated successfully
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Invalid ID or request body
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: Pump not found
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal server error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Update a pump
+      tags:
+      - pumps
+  /sensors:
+    get:
+      consumes:
+      - application/json
+      description: Get a list of all sensors
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/models.Sensor'
+            type: array
+        "500":
+          description: Internal server error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Get all sensors
+      tags:
+      - sensors
+    post:
+      consumes:
+      - application/json
+      description: Create a new sensor with the provided data
+      parameters:
+      - description: Sensor data
+        in: body
+        name: sensor
+        required: true
+        schema:
+          $ref: '#/definitions/models.Sensor'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Sensor created successfully
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Invalid request body
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal server error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Create a new sensor
+      tags:
+      - sensors
+  /sensors/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete a sensor by ID
+      parameters:
+      - description: Sensor ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Sensor deleted successfully
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Invalid ID
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: Sensor not found
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal server error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Delete a sensor
+      tags:
+      - sensors
+    get:
+      consumes:
+      - application/json
+      description: Get details of a sensor by its ID
+      parameters:
+      - description: Sensor ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.Sensor'
+        "400":
+          description: Invalid ID
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: Sensor not found
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal server error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Get sensor by ID
+      tags:
+      - sensors
+    put:
+      consumes:
+      - application/json
+      description: Update a sensor by ID with the provided data
+      parameters:
+      - description: Sensor ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Updated sensor data
+        in: body
+        name: sensor
+        required: true
+        schema:
+          $ref: '#/definitions/models.Sensor'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Sensor updated successfully
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Invalid ID or request body
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: Sensor not found
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal server error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Update a sensor
+      tags:
+      - sensors
+  /users:
+    get:
+      consumes:
+      - application/json
+      description: Get a list of all users
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: List of users
+          schema:
+            items:
+              $ref: '#/definitions/models.User'
+            type: array
+        "500":
+          description: Internal server error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Get all users
+      tags:
+      - users
+    post:
+      consumes:
+      - application/json
+      description: Create a new user with the provided data
+      parameters:
+      - description: User data
+        in: body
+        name: user
+        required: true
+        schema:
+          $ref: '#/definitions/models.User'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: User created successfully
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Invalid request body
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal server error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Create a new user
+      tags:
+      - users
+  /users/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete a user by ID
+      parameters:
+      - description: User ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: User deleted successfully
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Invalid ID
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: User not found
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal server error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Delete a user
+      tags:
+      - users
+    get:
+      consumes:
+      - application/json
+      description: Get a specific user by their ID
+      parameters:
+      - description: User ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: User found
+          schema:
+            $ref: '#/definitions/models.User'
+        "400":
+          description: Invalid ID
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: User not found
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal server error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Get a user by ID
+      tags:
+      - users
+    put:
+      consumes:
+      - application/json
+      description: Update a user by ID with the provided data
+      parameters:
+      - description: User ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Updated user data
+        in: body
+        name: user
+        required: true
+        schema:
+          $ref: '#/definitions/models.User'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: User updated successfully
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Invalid ID or request body
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: User not found
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal server error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Update a user
+      tags:
+      - users
+securityDefinitions:
+  ApiKeyAuth:
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"

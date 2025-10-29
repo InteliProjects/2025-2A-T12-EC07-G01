@@ -1,0 +1,57 @@
+.home {
+    width: 100%;
+    min-height: 100vh;
+}
+
+.home-content {
+    display: flex;
+    flex-direction: row;
+    gap: 2rem;
+    padding: 2rem;
+}
+
+/* Coluna da esquerda (ações + relatórios) */
+.home-left-column {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+/* Coluna da direita (resumo + mapa) */
+.home-right-column {
+    flex: 3;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+/* Cards de resumo dos dados */
+.summary {
+    display: flex;
+    gap: 1rem;
+    justify-content: space-between;
+}
+
+
+.section-wrapper {
+    all: unset;
+    display: block;
+    position: relative;
+}
+
+.map-box {
+  width: 100%;         /* ou fixe: ex. 800px */
+  height: 440px;       /* altura desejada */
+  border-radius: 12px; /* opcional: bordas arredondadas */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); 
+  position: relative;
+  z-index: 0;
+}
+
+.map-button {
+  position: absolute;
+  top: 16px;   /* distância do topo */
+  right: 16px; /* distância da direita */
+  z-index: 10; /* garante que fica acima do mapa */
+}

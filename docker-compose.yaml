@@ -1,0 +1,117 @@
+x-common:
+  database: &database-environment
+    DB_USER: ${DB_USER}
+    DB_PASSWORD: ${DB_PASSWORD}
+    DB_NAME: ${DB_NAME}
+    DB_HOST: ${DB_HOST}
+    DB_PORT: ${DB_PORT}
+  backend: &backend-environment
+    GIN_MODE: ${GIN_MODE}
+  common: &common-environment
+    TZ: ${TIMEZONE}
+
+services:
+  database:
+    image: postgres:17-alpine
+    # ports:
+    #   - "5432:5432"
+    container_name: itucanos-database
+    environment:
+      - POSTGRES_USER=${DB_USER}
+      - POSTGRES_PASSWORD=${DB_PASSWORD}
+      - POSTGRES_DB=${DB_NAME}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    volumes:
+      - database:/var/lib/postgresql/data
+
+  model-api:
+    build: ./notebooks/models/Model_v3
+    image: itucanos-model-api
+    container_name: itucanos-model-api
+    restart: unless-stopped
+    ports:
+      - "8005:8005"
+    volumes:
+      - ./notebooks/models/Model_v3/model:/app/model
+    environment:
+      # limitar paralelismo de libs numéricas dentro do container
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      NUMEXPR_NUM_THREADS: "1"
+    command: >
+      gunicorn main:app
+        -k uvicorn.workers.UvicornWorker
+        -w 1
+        --threads 1
+        -b 0.0.0.0:8005
+        --timeout 600
+        --graceful-timeout 600
+        --max-requests 1000
+        --max-requests-jitter 100
+    # Se quiser impor limite duro de memória (opcional):
+    # mem_limit: "4g"
+    # memswap_limit: "4g"
+
+  caddy:
+    build:
+      context: .
+      dockerfile: Caddy.Dockerfile
+    restart: unless-stopped
+    container_name: itucanos-caddy
+    environment:
+      <<: *common-environment
+    depends_on:
+      backend:
+        condition: service_healthy
+      model-api:
+        condition: service_started
+    ports:
+      - 80:80
+      - 443:443
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile
+      - caddy-data:/data/caddy
+      - caddy-config:/config/caddy
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+      args:
+        ARCH: ${ARCH}
+        PORT: ${BACKEND_PORT}
+    image: itucanos-backend
+    container_name: itucanos-backend
+    restart: unless-stopped
+    depends_on:
+      database:
+        condition: service_healthy
+      model-api:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "/go/bin/backend", "--health-check", "http://127.0.0.1:${BACKEND_PORT}/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    environment:
+      ML_SERVICE_URL: http://model-api:8005
+      <<: [*backend-environment, *database-environment, *common-environment]
+    volumes:
+      # monta o mesmo diretório de modelos do host para o backend
+      - ./notebooks/models/Model_v3/model:/ml/model
+
+volumes:
+  database:
+    name: itucanos-database
+    driver: local
+  caddy-data:
+    name: itucanos-caddy-data
+    driver: local
+  caddy-config:
+    name: itucanos-caddy-config
+    driver: local

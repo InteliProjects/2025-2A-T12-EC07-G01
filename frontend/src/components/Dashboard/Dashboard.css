@@ -1,0 +1,48 @@
+.dashboard {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+.dashboard-content {
+    padding: var(--space-8);
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    grid-template-areas:
+        "actions summary"
+        "actions map"
+        "reports map";
+    grid-column-gap: var(--space-6);
+    grid-row-gap: var(--space-6);
+}
+
+/* áreas */
+.recommended-actions {
+    grid-area: actions;
+}
+.summary {
+    grid-area: summary;
+}
+.map-dashboard {
+    grid-area: map;
+}
+.reports {
+    grid-area: reports;
+}
+
+/* responsivo */
+@media (max-width: 1200px) {
+    .dashboard-content {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "actions"
+            "summary"
+            "map"
+            "reports";
+    }
+}
+
+.card-action {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+}

@@ -1,0 +1,67 @@
+.reports {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: var(--space-5);
+    height: 360px;
+}
+
+.reports ul {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow-y: auto;
+    height: 500px;
+}
+
+.block-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-4); 
+}
+
+.reports li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 15px;
+    border: 3px dashed var(--border);
+    border-radius: 12px;
+    background: #fbfcfc;
+    flex: 0 0 auto;
+    min-height: 44px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+}
+
+.report-left {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.report-name {
+  font-weight: 600;
+}
+
+.report-machine {
+  color: #555;
+  font-style: italic;
+  font-size: 0.9rem;
+}
+
+.reports li:hover {
+    background: #e6f0ff; 
+    transform: scale(1.02); 
+}
+
+.reports li::before {
+    content: "📄";
+    margin-right: 10px;
+}
+
+.reports .date {
+    color: var(--text-600);
+    font-size: 0.85rem;
+}

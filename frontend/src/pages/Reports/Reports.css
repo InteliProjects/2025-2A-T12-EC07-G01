@@ -1,0 +1,25 @@
+
+.page-background {
+    background-image: url('../../assets/tucanos-background.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 100vh; }
+
+
+.section-wrapper {
+    all: unset;
+    display: block;
+    position: relative;
+}
+
+/* (celular) */
+@media screen and (max-width: 768px) {
+    .machines-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .recommendation-container {
+        padding: 16px;
+    }
+}

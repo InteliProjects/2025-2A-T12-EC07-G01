@@ -1,0 +1,75 @@
+:root {
+    --brand-900: #08383a; /* header (verde petróleo) */
+    --brand-800: #0a4b4d;
+    --brand-100: #e9f4f2; /* realces suaves */
+    --card-bg: #ffffff;
+    --text-900: #1a1a1a;
+    --text-600: #5b6b6b;
+    --border: #e7eaee;
+    --danger: #ff5555;
+    --warning: #ffb020;
+    --success: #2bb673;
+    --shadow: 0 8px 20px rgba(10, 28, 34, 0.08);
+    --radius: 18px;
+    --radius-sm: 12px;
+
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-8: 32px;
+}
+
+* {
+    box-sizing: border-box;
+}
+html {
+    height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+body {
+    min-height: 100%;
+    margin: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    font-family:
+        Inter,
+        system-ui,
+        -apple-system,
+        Segoe UI,
+        Roboto,
+        Arial,
+        "Helvetica Neue",
+        sans-serif;
+    color: var(--text-900);
+    background: #ffffff;
+    background-image: url("../assets/pattern-bg.png"); /* ajuste o caminho se necessário */
+    background-repeat: repeat;
+    background-size: auto; /* ou 'contain', 'cover' conforme o tipo do pattern */
+    background-attachment: fixed; /* para manter fixo mesmo com scroll */
+    background-position: top left;
+    z-index: -1;
+}
+#root {
+    min-height: 100%;
+}
+h1,
+h2,
+h3 {
+    margin: 0 0 var(--space-3);
+}
+p {
+    margin: 0 0 var(--space-3);
+    color: var(--text-600);
+}
+ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+button {
+    font: inherit;
+}

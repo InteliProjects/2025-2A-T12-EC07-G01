@@ -1,0 +1,114 @@
+{
+  "CUMMINS": {
+    "Eng_RPM": {
+      "lower": 1200,
+      "upper": null,
+      "compare": "min"
+    },
+    "Bat_V": {
+      "lower": 12.0,
+      "upper": 16.2
+    },
+    "Char_V": {
+      "lower": 13.0,
+      "upper": 15.0,
+      "scale": 0.1
+    },
+    "Oil_P": {
+      "lower": 3.0,
+      "upper": 6.0
+    },
+    "Cool_T": {
+      "lower": null,
+      "upper": 95.0
+    },
+    "Fuel_L": {
+      "lower": 15.0,
+      "upper": null
+    }
+  },
+  "SCANIA": {
+    "Eng_RPM": {
+      "lower": 1200,
+      "upper": null,
+      "compare": "min"
+    },
+    "Bat_V": {
+      "lower": 24.0,
+      "upper": 29.0
+    },
+    "Char_V": {
+      "lower": 26.0,
+      "upper": 29.0,
+      "scale": 0.1
+    },
+    "Oil_P": {
+      "lower": 3.0,
+      "upper": 6.0
+    },
+    "Cool_T": {
+      "lower": null,
+      "upper": 95.0
+    },
+    "Fuel_L": {
+      "lower": 15.0,
+      "upper": null
+    }
+  },
+  "YANMAR": {
+    "Eng_RPM": {
+      "lower": 1100,
+      "upper": null,
+      "compare": "min"
+    },
+    "Bat_V": {
+      "lower": 12.0,
+      "upper": 15.0
+    },
+    "Char_V": {
+      "lower": 13.0,
+      "upper": 15.0,
+      "scale": 0.1
+    },
+    "Oil_P": {
+      "lower": 0.6,
+      "upper": 5.5
+    },
+    "Cool_T": {
+      "lower": null,
+      "upper": 95.0
+    },
+    "Fuel_L": {
+      "lower": 15.0,
+      "upper": null
+    }
+  },
+  "MWM": {
+    "Eng_RPM": {
+      "lower": 1100,
+      "upper": null,
+      "compare": "min"
+    },
+    "Bat_V": {
+      "lower": 12.0,
+      "upper": 16.0
+    },
+    "Char_V": {
+      "lower": 13.0,
+      "upper": 16.0,
+      "scale": 0.1
+    },
+    "Oil_P": {
+      "lower": 0.8,
+      "upper": 4.5
+    },
+    "Cool_T": {
+      "lower": null,
+      "upper": 95.0
+    },
+    "Fuel_L": {
+      "lower": 15.0,
+      "upper": null
+    }
+  }
+}

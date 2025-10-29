@@ -1,0 +1,355 @@
+.expanded-machine-container {
+    padding: 24px;
+    height: calc(100vh - 64px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 10px;
+    padding-top: 16px;
+}
+
+.expanded-machine-card {
+    background: white;
+    border-radius: 15px;
+    border: 1px solid #C5C5C5;
+    width: 95%;
+    max-width: 1280px;
+    min-height: 80vh;
+    max-height: 90vh;
+    padding: 24px 48px; 
+    position: relative;
+    overflow-y: auto; 
+    overflow-x: hidden; 
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+}
+
+.expanded-machine-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 100px;
+    flex-shrink: 0;
+}
+
+.expanded-machine-title {
+    font-size: 28px; 
+    margin-bottom: 16px; 
+}
+
+.expanded-close-button {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    color: #6b7280;
+    transition: color 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.expanded-close-button:hover {
+    color: #374151;
+}
+
+.expanded-close-button svg {
+    width: 24px;
+    height: 24px;
+}
+
+.expanded-card-content-wrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    position: relative;
+}
+
+.expanded-card-content {
+    display: flex;
+    gap: 20px; 
+    align-items: stretch;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 1;
+    flex: 1;
+}
+
+.expanded-chart-section {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    height: 320px;
+    min-height: 250px;
+}
+
+.expanded-chart-title {
+    font-size: 18px;   
+    font-weight: 500;
+    margin-bottom: 20px;
+    padding-bottom: 10px;  
+    color: #374151;
+    text-align: center;
+}
+
+.expanded-info-section {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-width: 200px; 
+    width: 200px;
+    height: 320px; 
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.expanded-info-item {
+    flex: 1; 
+    min-height: 70px; 
+    margin: 2px 0; 
+    display: flex;
+    flex-direction: column;
+    justify-content: center; 
+    background-color: #ffff;
+    border: 1px solid #c5c5c5;
+    border-radius: 8px;
+    padding: 14px 12px; 
+    transition: all 0.2s ease;
+}
+
+.expanded-info-item:hover {
+    border-color: #d1d5db;
+    background-color: #f3f4f6;
+}
+
+.expanded-info-label {
+    font-size: clamp(10px, 1.5vw, 12px);
+    color: #6b7280;
+    font-weight: 500;
+}
+
+.expanded-info-value {
+    font-size: clamp(12px, 2vw, 14px);
+    color: #1f2937;
+    font-weight: 600;
+    margin-top: 4px;
+}
+
+.expanded-recommendation-section {
+    border-top: 1px solid #e5e7eb;
+    padding-top: 16px;
+    margin-top: auto;
+    width: 100%;
+    flex-shrink: 0;
+    position: relative;
+    top: -80px;
+}
+
+.expanded-recommendation-title {
+    font-size: 18px;
+    font-weight: 500;
+    color: #1a1a1a;
+    margin: 0 0 8px 0;
+    font-style: italic;
+}
+
+.expanded-recommendation-text {
+    font-size: 14px;
+    color: #464646;
+    line-height: 1.4;
+    margin: 0;
+}
+
+/* Tablets - 768px até 1024px */
+@media screen and (max-width: 1024px) and (min-width: 769px) {
+    .expanded-machine-card {
+        padding: 20px 40px;
+    }
+    
+    .expanded-machine-header {
+        margin-bottom: 80px;
+    }
+    
+    .expanded-info-section {
+        width: 180px;
+        min-width: 180px;
+    }
+}
+
+/* Tablets menores - 481px até 768px */
+@media screen and (max-width: 768px) and (min-width: 481px) {
+    .expanded-machine-container {
+        padding: 16px;
+    }
+
+    .expanded-machine-card {
+        padding: 24px;
+        min-height: 85vh;
+    }
+
+    .expanded-machine-header {
+        margin-bottom: 40px;
+    }
+
+    .expanded-card-content {
+        flex-direction: column;
+        gap: 25px;
+        margin-bottom: 25px;
+    }
+
+    .expanded-chart-section {
+        height: auto;
+        min-height: 280px;
+    }
+
+    .expanded-info-section {
+        flex-direction: row;
+        width: 100%;
+        height: auto;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .expanded-info-item {
+        flex: 1;
+        min-width: calc(50% - 7.5px);
+        min-height: 80px;
+        padding: 16px;
+    }
+
+    .expanded-info-label {
+        font-size: 13px;
+    }
+
+    .expanded-info-value {
+        font-size: 16px;
+    }
+
+    .expanded-recommendation-section {
+        position: static;
+        top: auto;
+        margin-top: 25px;
+        padding-top: 20px;
+    }
+}
+
+/* Mobile - até 480px */
+@media screen and (max-width: 480px) {
+    .expanded-machine-container {
+        padding: 12px;
+        height: calc(100vh - 80px);
+    }
+
+    .expanded-machine-card {
+        padding: 20px;
+        border-radius: 12px;
+        min-height: 90vh;
+    }
+
+    .expanded-machine-header {
+        margin-bottom: 25px;
+    }
+
+    .expanded-machine-title {
+        font-size: 24px;
+    }
+
+    .expanded-close-button svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .expanded-card-content {
+        flex-direction: column;
+        gap: 20px;
+        margin-bottom: 20px;
+    }
+
+    .expanded-chart-section {
+        height: auto;
+        min-height: 250px;
+    }
+
+    .expanded-chart-title {
+        font-size: 18px;
+        margin-bottom: 15px;
+    }
+    
+    .expanded-info-section {
+        flex-direction: column;
+        width: 100%;
+        height: auto;
+        gap: 12px;
+    }
+
+    .expanded-info-item {
+        flex: none;
+        width: 100%;
+        min-height: 70px;
+        padding: 16px;
+        margin: 0;
+    }
+
+    .expanded-info-label {
+        font-size: 12px;
+    }
+
+    .expanded-info-value {
+        font-size: 16px;
+    }
+
+    .expanded-recommendation-section {
+        position: static;
+        top: auto;
+        margin-top: 20px;
+        padding-top: 20px;
+    }
+
+    .expanded-recommendation-title {
+        font-size: 18px;
+        margin-bottom: 12px;
+    }
+
+    .expanded-recommendation-text {
+        font-size: 14px;
+        line-height: 1.5;
+    }
+}
+
+/* Mobile muito pequeno - até 360px */
+@media screen and (max-width: 360px) {
+    .expanded-machine-container {
+        padding: 8px;
+    }
+
+    .expanded-machine-card {
+        padding: 16px;
+    }
+
+    .expanded-machine-title {
+        font-size: 22px;
+    }
+
+    .expanded-chart-title {
+        font-size: 16px;
+    }
+
+    .expanded-info-label {
+        font-size: 11px;
+    }
+
+    .expanded-info-value {
+        font-size: 14px;
+    }
+
+    .expanded-recommendation-title {
+        font-size: 16px;
+    }
+
+    .expanded-recommendation-text {
+        font-size: 13px;
+    }
+}

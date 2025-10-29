@@ -1,0 +1,96 @@
+.priority-filter {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.filter-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #374151;
+}
+
+.filter-buttons {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.filter-button {
+    padding: 8px 20px;
+    border-radius: 30px;
+    border: 2px solid;
+    background: transparent;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    min-width: 80px;
+}
+
+.filter-red {
+    border-color: #dc2626;
+    color: #dc2626;
+}
+
+.filter-red:hover {
+    background-color: rgba(220, 38, 38, 0.1);
+}
+
+.filter-red.selected {
+    background-color: #dc2626;
+    color: white;
+}
+
+/* Botão Médio - Laranja */
+.filter-orange {
+    border-color: #ea580c;
+    color: #ea580c;
+}
+
+.filter-orange:hover {
+    background-color: rgba(234, 88, 12, 0.1);
+}
+
+.filter-orange.selected {
+    background-color: #ea580c;
+    color: white;
+}
+
+.filter-yellow {
+    border-color: #ca8a04;
+    color: #ca8a04;
+}
+
+.filter-yellow:hover {
+    background-color: rgba(202, 138, 4, 0.1);
+}
+
+.filter-yellow.selected {
+    background-color: #ca8a04;
+    color: white;
+}
+
+.filter-clear {
+    background-color: #000000;
+    color: #ffffff;
+    border: 1px solid #e5e7eb;
+}
+
+.filter-clear:hover {
+    background-color: #313131;
+    color: #ffffff;
+    border: 1px solid #000000;
+}
+
+@media (max-width: 480px) {
+    .filter-buttons {
+        gap: 8px;
+    }
+
+    .filter-button {
+        padding: 6px 16px;
+        font-size: 13px;
+        min-width: 70px;
+    }
+}
